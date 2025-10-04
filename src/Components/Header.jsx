@@ -1,102 +1,190 @@
 import React, { useState } from 'react';
-import logo from "../Components/Logo.png"
+import { Search, Menu, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import logo from "../Components/logo.png";
 
-const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+export const Header = () => {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeLink, setActiveLink] = useState('home');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showMobileSearch, setShowMobileSearch] = useState(false);
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
+  const handleNavClick = (link) => {
+    setActiveLink(link);
+    setMobileMenuOpen(false);
   };
 
   return (
-    <header className="w-full bg-white border-b border-gray-100 sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-6 sm:px-6 lg:px-8" style={{ paddingTop: '15px', paddingBottom: '16px' }}>
-        <div className="flex items-center justify-between h-16">
-         
-          <div className="flex items-center space-x-2">
-            <a href="/" className="flex items-center">
-              <img src={logo} alt="urCrypto" className="w-[155px] h-[38px] hover:opacity-80 transition-opacity" />
-            </a>
+    <header className="w-full sticky top-0 z-50">
+      {/* Top Navbar - White with Logo and Search */}
+      <div className="bg-white border-b border-gray-200 px-4 md:px-12 py-3" style={{ minHeight: '50px' }}>
+        <div className="flex items-center justify-between h-full">
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden text-gray-900 p-2"
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+
+          {/* Logo Section */}
+          <Link to="/" className="flex items-center gap-2 cursor-pointer">
+            <img src={logo} alt="TrackIt Logo" className="w-6 h-6 md:w-8 md:h-8" />
+            <span className="text-lg md:text-xl font-bold text-gray-900">TrackIt</span>
+          </Link>
+
+          {/* Desktop Search Bar */}
+          <div className="hidden md:flex items-center gap-4">
+            <Search className="w-5 h-5 text-gray-600" />
+            <input
+              type="text"
+              placeholder="Search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="border border-gray-300 rounded px-4 py-2 w-72 outline-none text-sm text-gray-700 placeholder-gray-500 focus:border-gray-400"
+            />
           </div>
-          
-         
-          <nav className="hidden md:flex items-center space-x-8">
-            <a href="#" className="text-gray-700 hover:text-blue-600 font-medium transition-colors">
-              Products
-            </a>
-            <a href="#" className="text-gray-700 hover:text-blue-600 font-medium transition-colors">
-              Price
-            </a>
-            <a href="#" className="text-gray-700 hover:text-blue-600 font-medium transition-colors">
-              Learn
-            </a>
-            <a href="#" className="text-gray-700 hover:text-blue-600 font-medium transition-colors">
-              Support
-            </a>
-          </nav>
-          
-          <div className="hidden md:flex items-center space-x-4">
-            <button className="text-gray-700 hover:text-blue-600 font-medium transition-colors">
-              Sign in
-            </button>
-            <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium border border-blue-600">
-              Get started
-            </button>
-          </div>
-          
-         
-          <div className="md:hidden">
-            <button 
-              onClick={toggleMenu}
-              className="text-gray-700 hover:text-blue-600 p-2"
-              aria-label="Toggle menu"
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                {isMenuOpen ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                )}
-              </svg>
-            </button>
-          </div>
+
+          {/* Mobile Search Button */}
+          <button
+            onClick={() => setShowMobileSearch(!showMobileSearch)}
+            className="md:hidden text-gray-600 p-2"
+            aria-label="Toggle search"
+          >
+            <Search className="w-5 h-5" />
+          </button>
         </div>
-        
-       
-        {isMenuOpen && (
-          <div className="md:hidden border-t border-gray-100 py-4">
-            <div className="flex flex-col space-y-4">
-             
-              <div className="flex flex-col space-y-3">
-                <a href="#" className="text-gray-700 hover:text-blue-600 font-medium transition-colors px-2 py-1">
-                  Products
-                </a>
-                <a href="#" className="text-gray-700 hover:text-blue-600 font-medium transition-colors px-2 py-1">
-                  Price
-                </a>
-                <a href="#" className="text-gray-700 hover:text-blue-600 font-medium transition-colors px-2 py-1">
-                  Learn
-                </a>
-                <a href="#" className="text-gray-700 hover:text-blue-600 font-medium transition-colors px-2 py-1">
-                  Support
-                </a>
-              </div>
-              
-              
-              <div className="flex flex-col space-y-3 pt-4 border-t border-gray-100">
-                <button className="text-gray-700 hover:text-blue-600 font-medium transition-colors text-left px-2 py-1">
-                  Sign in
-                </button>
-                <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium border border-blue-600 text-center">
-                  Get started
-                </button>
-              </div>
+
+        {/* Mobile Search Bar */}
+        {showMobileSearch && (
+          <div className="md:hidden mt-3 pb-2">
+            <div className="flex items-center gap-2 border border-gray-300 rounded px-3 py-2">
+              <Search className="w-4 h-4 text-gray-600" />
+              <input
+                type="text"
+                placeholder="Search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="flex-1 outline-none text-sm text-gray-700 placeholder-gray-500"
+              />
             </div>
           </div>
         )}
       </div>
+
+      {/* Desktop Navigation - Red with Navigation Links */}
+      <nav className="hidden md:block bg-red-700" style={{ height: '65px' }}>
+        <div className="flex items-center justify-center h-full gap-8">
+          <a
+            href="#home"
+            onClick={() => setActiveLink('home')}
+            className={`text-white hover:text-gray-200 transition-colors text-sm font-medium pb-1 ${
+              activeLink === 'home' ? 'border-b-2 border-white' : ''
+            }`}
+          >
+            Home
+          </a>
+          <a
+            href="#how-it-works"
+            onClick={() => setActiveLink('how-it-works')}
+            className={`text-white hover:text-gray-200 transition-colors text-sm font-medium pb-1 ${
+              activeLink === 'how-it-works' ? 'border-b-2 border-white' : ''
+            }`}
+          >
+            How it works
+          </a>
+          <a
+            href="#about"
+            onClick={() => setActiveLink('about')}
+            className={`text-white hover:text-gray-200 transition-colors text-sm font-medium pb-1 ${
+              activeLink === 'about' ? 'border-b-2 border-white' : ''
+            }`}
+          >
+            About
+          </a>
+          <a
+            href="#contact"
+            onClick={() => setActiveLink('contact')}
+            className={`text-white hover:text-gray-200 transition-colors text-sm font-medium pb-1 ${
+              activeLink === 'contact' ? 'border-b-2 border-white' : ''
+            }`}
+          >
+            Contact Us
+          </a>
+        </div>
+      </nav>
+
+      {/* Mobile Navigation Menu - Sidebar */}
+      {mobileMenuOpen && (
+        <>
+          {/* Overlay */}
+          <div 
+            className="md:hidden fixed inset-0 bg-black bg-opacity-50 z-40"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          
+          {/* Sidebar */}
+          <nav className="md:hidden fixed top-0 left-0 w-64 bg-white shadow-lg z-50 rounded-r-lg" style={{ height: 'auto', maxHeight: '400px' }}>
+            <div className="flex flex-col">
+              {/* Sidebar Header */}
+              <div className="flex items-center justify-between p-4 border-b border-gray-200">
+                <div className="flex items-center gap-2">
+                  <img src={logo} alt="TrackIt Logo" className="w-6 h-6" />
+                  <span className="text-lg font-bold text-gray-900">TrackIt</span>
+                </div>
+                <button
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-gray-600 p-1"
+                  aria-label="Close menu"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Navigation Links */}
+              <div className="flex flex-col py-2">
+                <a
+                  href="#home"
+                  onClick={() => handleNavClick('home')}
+                  className={`text-gray-900 hover:bg-gray-100 transition-colors px-6 py-3 text-sm font-medium ${
+                    activeLink === 'home' ? 'bg-gray-100 border-l-4 border-red-700' : ''
+                  }`}
+                >
+                  Home
+                </a>
+                <a
+                  href="#how-it-works"
+                  onClick={() => handleNavClick('how-it-works')}
+                  className={`text-gray-900 hover:bg-gray-100 transition-colors px-6 py-3 text-sm font-medium ${
+                    activeLink === 'how-it-works' ? 'bg-gray-100 border-l-4 border-red-700' : ''
+                  }`}
+                >
+                  How it works
+                </a>
+                <a
+                  href="#about"
+                  onClick={() => handleNavClick('about')}
+                  className={`text-gray-900 hover:bg-gray-100 transition-colors px-6 py-3 text-sm font-medium ${
+                    activeLink === 'about' ? 'bg-gray-100 border-l-4 border-red-700' : ''
+                  }`}
+                >
+                  About
+                </a>
+                <a
+                  href="#contact"
+                  onClick={() => handleNavClick('contact')}
+                  className={`text-gray-900 hover:bg-gray-100 transition-colors px-6 py-3 text-sm font-medium ${
+                    activeLink === 'contact' ? 'bg-gray-100 border-l-4 border-red-700' : ''
+                  }`}
+                >
+                  Contact Us
+                </a>
+              </div>
+            </div>
+          </nav>
+        </>
+      )}
     </header>
   );
 };
-
-export default Header;

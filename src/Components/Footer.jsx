@@ -1,239 +1,130 @@
-import React from 'react';
-import { Facebook, Twitter, Instagram, Linkedin, Youtube } from 'lucide-react';
-import logo from "../Components/Logo.png"
+import React, { useState } from 'react';
+import { Linkedin, Twitter, Facebook, Mail, Phone } from 'lucide-react';
+import logo from '../Components/logo.png';
+import footerBg from '../Components/footerBg.png';
 
-const CryptoFooter = () => {
-  const footerSections = {
-    company: {
-      title: "Company",
-      links: [
-        "About Us",
-        "Blog",
-        "Careers",
-        "Student",
-        "Security",
-        "Trust and Safety",
-        "Newsroom",
-        "Videos"
-      ]
-    },
-    learn: {
-      title: "Learn",
-      links: [
-        "What's Trending",
-        "Product News",
-        "Events",
-        "University",
-        "Research",
-        "Market Updates"
-      ]
-    },
-    products: {
-      title: "Products",
-      links: [
-        "Stock & Fund",
-        "Cash Card",
-        "Crypto",
-        "Options",
-        "Gold",
-        "Learn Snacks"
-      ]
-    },
-    support: {
-      title: "Support",
-      links: [
-        "Support Center",
-        "Contact Us",
-        "System Status",
-        "Areas of Availability"
-      ]
-    },
-    resources: {
-      title: "Resources",
-      links: [
-        "Prices",
-        "Site Widgets",
-        "Tax",
-        "Support"
-      ]
-    }
+export const Footer = () => {
+  const [email, setEmail] = useState('');
+
+  const handleSubscribe = () => {
+    console.log('Subscribe email:', email);
   };
 
   return (
-    <footer className="bg-white border-t border-gray-200">
-      <div className="max-w-7xl mx-auto px-6 sm:px-6 lg:px-8 py-12">
-        
-      
-        <div className="lg:hidden">
-         
-          <div className="text-center mb-8 space-y-4">
-            <div className="flex justify-center">
-              <a 
-                href="/" 
-                className="hover:opacity-80 transition-opacity"
-              >
-                <img 
-                  src={logo} 
-                  alt="urCrypto Logo" 
-                  className="w-[155px] h-[38px]"
-                />
-              </a>
-            </div>
-            <p className="text-gray-600 text-base font-normal leading-6">
-              Take your crypto to the next level
-            </p>
-            
-          
-            <div className="flex justify-center space-x-3 pt-2">
-              <a 
-                href="#" 
-                className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center hover:bg-gray-500 transition-colors"
-              >
-                <Facebook className="w-4 h-4 text-white" />
-              </a>
-              <a 
-                href="#" 
-                className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center hover:bg-gray-500 transition-colors"
-              >
-                <Twitter className="w-4 h-4 text-white" />
-              </a>
-              <a 
-                href="#" 
-                className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center hover:bg-gray-500 transition-colors"
-              >
-                <Instagram className="w-4 h-4 text-white" />
-              </a>
-              <a 
-                href="#" 
-                className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center hover:bg-gray-500 transition-colors"
-              >
-                <Linkedin className="w-4 h-4 text-white" />
-              </a>
-              <a 
-                href="#" 
-                className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center hover:bg-gray-500 transition-colors"
-              >
-                <Youtube className="w-4 h-4 text-white" />
-              </a>
-            </div>
-          </div>
+    <footer className="w-full mt-2">
 
-        
-          <div className="grid grid-cols-2 gap-8 mb-8">
-            {Object.entries(footerSections).map(([key, section]) => (
-              <div key={key} className="space-y-4">
-                <h3 className="text-gray-900 font-semibold text-base leading-6">
-                  {section.title}
-                </h3>
-                <ul className="space-y-3">
-                  {section.links.map((link, index) => (
-                    <li key={index}>
-                      <a 
-                        href="#" 
-                        className="text-gray-600 hover:text-gray-900 transition-colors text-sm font-normal leading-5"
-                        style={{ fontFamily: 'Inter', letterSpacing: '0px' }}
-                      >
-                        {link}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+      <div className="relative h-64 sm:h-80 md:h-96 overflow-hidden">
+        <img
+          src={footerBg}
+          alt="Footer background"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center px-4">
+          <h2 className="text-white font-bold text-center text-3xl sm:text-4xl md:text-5xl lg:text-6xl" style={{ fontFamily: 'Inter' }}>
+            Let's Sail Together
+          </h2>
         </div>
+      </div>
 
-        
-        <div className="hidden lg:grid lg:grid-cols-6 gap-8 lg:gap-12">
-      
-          <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center">
-              <a 
-                href="/" 
-                className="hover:opacity-80 transition-opacity"
-              >
-                <img 
-                  src={logo} 
-                  alt="urCrypto Logo" 
-                  className="h-8 w-auto"
-                />
-              </a>
-            </div>
-            <p className="text-gray-600 text-base font-normal leading-6">
-              Take your crypto to the next level
-            </p>
-            
-           
-            <div className="flex space-x-3 pt-2">
-              <a 
-                href="#" 
-                className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center hover:bg-gray-500 transition-colors"
-              >
-                <Facebook className="w-4 h-4 text-white" />
-              </a>
-              <a 
-                href="#" 
-                className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center hover:bg-gray-500 transition-colors"
-              >
-                <Twitter className="w-4 h-4 text-white" />
-              </a>
-              <a 
-                href="#" 
-                className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center hover:bg-gray-500 transition-colors"
-              >
-                <Instagram className="w-4 h-4 text-white" />
-              </a>
-              <a 
-                href="#" 
-                className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center hover:bg-gray-500 transition-colors"
-              >
-                <Linkedin className="w-4 h-4 text-white" />
-              </a>
-              <a 
-                href="#" 
-                className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center hover:bg-gray-500 transition-colors"
-              >
-                <Youtube className="w-4 h-4 text-white" />
-              </a>
-            </div>
-          </div>
 
-          
-          <div className="lg:col-span-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 lg:gap-8">
-            {Object.entries(footerSections).map(([key, section]) => (
-              <div key={key} className="space-y-4">
-                <h3 className="text-gray-900 font-semibold text-base leading-6">
-                  {section.title}
-                </h3>
-                <ul className="space-y-3">
-                  {section.links.map((link, index) => (
-                    <li key={index}>
-                      <a 
-                        href="#" 
-                        className="text-gray-600 hover:text-gray-900 transition-colors text-base font-normal leading-6"
-                        style={{ fontFamily: 'Inter', letterSpacing: '0px' }}
-                      >
-                        {link}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+      <div className="bg-gray-900 text-white py-8 md:py-12">
+        <div className="max-w-7xl mx-auto px-4 md:px-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+
+            <div>
+              <div className="flex items-center gap-2 mb-4 md:mb-6">
+                <img src={logo} alt="TrackIt Logo" className="w-6 h-6 md:w-8 md:h-8" />
+                <span className="text-xl md:text-2xl font-bold" style={{ fontFamily: 'Inter' }}>Trackit</span>
               </div>
-            ))}
-          </div>
-        </div>
+              <p className="text-gray-400 mb-6 md:mb-8 text-sm md:text-base" style={{ fontFamily: 'Inter' }}>
+                Enter your tracking ID below to get real-time updates on your shipment.
+              </p>
 
-       
-        <div className="border-t border-gray-200 mt-12 pt-8">
-          <div className="text-center">
-            <p className="text-gray-500 text-base font-normal leading-6" style={{ fontFamily: 'Inter' }}>
-              ©All rights reserved.
-            </p>
+
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-blue-900 flex items-center justify-center flex-shrink-0">
+                    <Mail className="w-4 h-4 md:w-5 md:h-5 text-blue-400" />
+                  </div>
+                  <div>
+                    <p className="text-xs md:text-sm text-gray-400" style={{ fontFamily: 'Inter' }}>Email</p>
+                    <p className="text-white text-sm md:text-base" style={{ fontFamily: 'Inter' }}>contact@trackit.com</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-blue-900 flex items-center justify-center flex-shrink-0">
+                    <Phone className="w-4 h-4 md:w-5 md:h-5 text-blue-400" />
+                  </div>
+                  <div>
+                    <p className="text-xs md:text-sm text-gray-400" style={{ fontFamily: 'Inter' }}>Call Us</p>
+                    <p className="text-white text-sm md:text-base" style={{ fontFamily: 'Inter' }}>(00) 112 365 489</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <div>
+              <h3 className="text-lg md:text-xl font-bold mb-4 md:mb-6" style={{ fontFamily: 'Inter' }}>Pages</h3>
+              <ul className="space-y-3">
+                <li>
+                  <a href="#about" className="text-gray-400 hover:text-white transition-colors text-sm md:text-base" style={{ fontFamily: 'Inter' }}>
+                    About Us
+                  </a>
+                </li>
+                <li>
+                  <a href="#how-it-works" className="text-gray-400 hover:text-white transition-colors text-sm md:text-base" style={{ fontFamily: 'Inter' }}>
+                    How it works
+                  </a>
+                </li>
+                <li>
+                  <a href="#contact" className="text-gray-400 hover:text-white transition-colors text-sm md:text-base" style={{ fontFamily: 'Inter' }}>
+                    Contact
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+
+            <div className="md:col-span-2 lg:col-span-1">
+              <h3 className="text-lg md:text-xl font-bold mb-4 md:mb-6" style={{ fontFamily: 'Inter' }}>Subscribe</h3>
+              <input
+                type="email"
+                placeholder="Email here*"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full bg-transparent border border-gray-600 rounded px-4 py-3 text-white placeholder-gray-500 outline-none focus:border-gray-500 mb-4 md:mb-6 text-sm md:text-base"
+                style={{ fontFamily: 'Inter' }}
+              />
+
+
+              <div className="flex flex-col sm:flex-row sm:items-center sm:gap-4 mb-4 md:mb-0">
+                <button
+                  onClick={handleSubscribe}
+                  className="w-full sm:w-auto bg-red-700 text-white px-6 md:px-8 py-3 rounded hover:bg-red-800 transition-colors font-medium mb-4 sm:mb-0 text-sm md:text-base"
+                  style={{ fontFamily: 'Inter' }}
+                >
+                  Send Now
+                </button>
+
+
+                <div className="flex gap-3 md:gap-4">
+                  <a href="#linkedin" className="w-10 h-10 bg-gray-800 rounded flex items-center justify-center hover:bg-gray-700 transition-colors">
+                    <Linkedin className="w-5 h-5" />
+                  </a>
+                  <a href="#twitter" className="w-10 h-10 bg-gray-800 rounded flex items-center justify-center hover:bg-gray-700 transition-colors">
+                    <Twitter className="w-5 h-5" />
+                  </a>
+                  <a href="#facebook" className="w-10 h-10 bg-gray-800 rounded flex items-center justify-center hover:bg-gray-700 transition-colors">
+                    <Facebook className="w-5 h-5" />
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </footer>
   );
 };
-
-export default CryptoFooter;
