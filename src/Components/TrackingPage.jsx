@@ -6,7 +6,7 @@ import air from "../Components/air.png"
 import ipad from "../Components/ipad.png"
 import maps from "../Components/maps.png"
 import mapses from "../Components/mapses.png"
-import logo from "../Components/logo.png"
+import logo from "../Components/Logo.png"
 
 export default function TrackingPage() {
     const orderItems = [
