@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import bg1 from "../Components/photo.png";
+import bg1 from "../Components/Photo.png";
 
 export const HeroSection = () => {
   const [trackingNumber, setTrackingNumber] = useState('');
