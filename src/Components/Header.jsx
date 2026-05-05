@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Search, Menu, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import logo from "../Components/logo.png";
+import logo from '../Components/logo.png';
 
 export const Header = () => {
   const [searchQuery, setSearchQuery] = useState('');
