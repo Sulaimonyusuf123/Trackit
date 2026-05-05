@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Linkedin, Twitter, Facebook, Mail, Phone } from 'lucide-react';
-import logo from '../Components/logo.png';
+import logo from '../Components/Logo.png';
 import footerBg from '../Components/footerBg.png';
 
 export const Footer = () => {
